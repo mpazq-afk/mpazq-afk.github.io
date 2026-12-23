@@ -1,0 +1,22 @@
+# Archivos internos que GitHub Pages NO publica en el sitio (22-dic-2026).
+#
+# Siguen en el repo; solo dejan de abrirse desde feninvestmentgroup.com. Este
+# archivo va IGUAL en fig-web y en el espejo. `.nojekyll` no sirve para esto:
+# apaga Jekyll y entonces se publica todo.
+#
+# Al agregar un documento de trabajo que no sea .md ni .py, sumarlo aca. Para
+# comprobar el sitio ya publicado: python verificar_publicado.py
+exclude:
+  - "*.md"
+  - "*.py"
+  - "*.ejemplo"
+  - apps_script/
+  - docs/
+  # Lista de los CV ya leidos: nombres, ids de Drive y notas. Solo la usa el equipo.
+  - datos/cv_procesados.json
+  - datos/equipos_congelados.json
+  - generar_og_equipos.js
+  - grabar_pantalla_facultad_1_capturar.js
+  - verificar_menu_movil.js
+  - verificar_movil.js
+  - verificar_paginas.js
