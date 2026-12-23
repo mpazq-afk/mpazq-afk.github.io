@@ -219,12 +219,12 @@ function cargarTrading(){
         +t.filas.map(function(f){return "<tr>"+f.map(function(c){return "<td>"+esc(c)+"</td>"}).join("")+"</tr>"}).join("")
         +'</tbody></table></div>';
     }else{
-      html+='<p class="sub">La tabla aparece acá apenas parta el torneo.</p>';
+      html+='<p class="sub">'+(info.finalizado?"El torneo ya terminó.":"La tabla aparece acá apenas parta el torneo.")+'</p>';
     }
     html+='<div class="card" style="margin-top:14px"><h3>'+esc(info.titulo||"Alpha Trading Challenge")+'</h3>'
       +'<p>'+esc(info.bajada||"")+'</p>'
       +(info.datos&&info.datos.length?'<dl class="kv">'+info.datos.map(function(kv){return "<dt>"+esc(kv.k)+"</dt><dd>"+esc(kv.v)+"</dd>"}).join("")+'</dl>':"")
-      +(info.formUrl?'<a class="btn" href="'+esc(info.formUrl)+'" target="_blank" rel="noopener">Inscríbete</a>':"")+'</div>';
+      +(info.formUrl&&!info.finalizado?'<a class="btn" href="'+esc(info.formUrl)+'" target="_blank" rel="noopener">Inscríbete</a>':"")+'</div>';
     $("#tCont").innerHTML=html;
   });
 }

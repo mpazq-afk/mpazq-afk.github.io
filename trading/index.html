@@ -633,7 +633,7 @@ html:not(.no-js) body:not(.hero-in) .hero .reveal{opacity:0;transform:translateY
       </div>
       <div class="torneo-side reveal d1">
         <aside class="torneo-card">
-          <span class="mono-tag">Inscripciones</span>
+          <span class="mono-tag" id="tvCardTag">Inscripciones</span>
           <h3 id="tvCardTitulo">Deja tu inscripción</h3>
           <p id="tvCardTexto">Completa el formulario y te avisamos con las bases y las fechas apenas estén listas.</p>
           <span class="tc-tag"><span class="tc-dot"></span><span id="tvEstado">Por confirmar</span></span>
@@ -727,16 +727,16 @@ var DATA={
   ],
   torneo:{
     activo:true,
+    finalizado:true,
     titulo:"Alpha Trading Challenge 2026",
     bajada:"Alianza entre FEN Investment Group y XTB: el torneo de trading universitario más grande de Chile, abierto a estudiantes de pregrado y postgrado de todo el país.",
-    estado:"Inscripciones desde el 21 de septiembre",
-    formUrl:"https://cl.xtb.com/trading-cup-fen",
+    estado:"Torneo terminado",
+    formUrl:"",
     basesUrl:"",
     datos:[
       {k:"Formato",v:"Torneo interuniversitario de trading en alianza con XTB"},
-      {k:"Inscripciones",v:"21 de septiembre al 4 de octubre"},
       {k:"Torneo",v:"11 de octubre al 6 de noviembre"},
-      {k:"Quiénes pueden participar",v:"Estudiantes de pregrado y postgrado de universidades de todo Chile"},
+      {k:"Participantes",v:"Estudiantes de pregrado y postgrado de universidades de todo Chile"},
       {k:"Organiza",v:"Área Trading · FIG, junto a XTB"}
     ]
   },
@@ -792,6 +792,16 @@ function renderTorneo(){
   $("#tvDatos").innerHTML=datos.map(function(d){
     return '<li><span class="k">'+esc(d.k)+'</span><span class="v">'+esc(d.v)+'</span></li>';
   }).join("");
+  /* torneo terminado: queda como registro, sin botón ni invitación a inscribirse */
+  if(t.finalizado){
+    $("#tvCtas").innerHTML=t.basesUrl?'<a class="btn btn--ghost" href="'+esc(t.basesUrl)+'" target="_blank" rel="noopener">Ver las bases</a>':"";
+    $("#tvCardTag").textContent="Edición 2026";
+    $("#tvCardTitulo").textContent="Torneo terminado";
+    $("#tvCardTexto").textContent="Las inscripciones están cerradas. Sigue a FIG en Instagram para enterarte de las novedades del área.";
+    $("#tvEstado").parentNode.style.display="none";
+    observeReveals(sec);
+    return;
+  }
   /* botones: inscripción (Forms) + bases, cada uno se activa si hay URL */
   var ctas="";
   if(t.formUrl){
